@@ -1,0 +1,14 @@
+<section>
+  <form>
+    <input type="text" placeholder="Filter by city" />
+    <button class="primary" type="button">Search</button>
+  </form>
+</section>
+<section class="results">
+  @for (housingLocation of housingLocationList; track housingLocation.id) {
+    <app-housing-location [housingLoc]="housingLocation" />
+  }
+<!--  <app-housing-location [housingLoc]="housingLocation"-->
+<!--                        my_name="Somew text"-->
+  />
+</section>
