@@ -1,0 +1,25 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dental Palette:
+       Deep Blue: #005A9C
+       Sky Blue: #00AEEF
+       Clean White: #FFFFFF
+  -->
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#005A9C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00AEEF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tooth Icon -->
+  <path d="M20,15 C20,5 27,3 30,7 C33,3 40,5 40,15 C40,25 38,35 36,45 C34,40 32,37 30,40 C28,37 26,40 24,45 C22,35 20,25 20,15 Z" fill="url(#grad1)" />
+  <path d="M25,18 C27,15 33,15 35,18 C37,21 37,25 35,30 C34,33 32,35 30,38 C28,35 26,33 25,30 C23,25 23,21 25,18 Z" fill="#FFFFFF" opacity="0.5" />
+
+  <!-- Text "DentaDen" -->
+  <text x="55" y="42" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#005A9C">
+    Denta<tspan fill="#00AEEF">Den</tspan>
+  </text>
+
+  <!-- Shine effect on tooth -->
+  <circle cx="25" cy="15" r="3" fill="#FFFFFF" opacity="0.8" />
+</svg>
