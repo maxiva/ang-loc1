@@ -24,7 +24,9 @@ export class Details {
 
   constructor() {
     const id = Number(this.route.snapshot.params['id']);
-    this.housingLocation = this.housingService.getHousingLocationById(id);
+    this.housingService.getHousingLocationById(id).subscribe(housingLocation => {
+      this.housingLocation = housingLocation;
+    });
   }
 
   protected submitApplication() {
