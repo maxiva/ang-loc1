@@ -18,9 +18,22 @@ input[type="text"] {
 
 button {
   padding: 10px;
-  border: solid 1px ;
+  background-color: #28a745;
   color: white;
   border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background-color: #218838;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transform: translateY(2px);
 }
 
 @media (min-width: 500px) and (max-width: 768px) {
