@@ -1,0 +1,38 @@
+.brand-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.brand-logo {
+  height: 45px;
+  transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+
+.admin-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  background-color: #f0f0f0;
+}
+
+.admin-link:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+}
+
+.admin-link img {
+  width: 24px;
+  height: 24px;
+}

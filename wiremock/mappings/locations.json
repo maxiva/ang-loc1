@@ -3,6 +3,44 @@
     {
       "request": {
         "method": "GET",
+        "url": "/isAuthenticated"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*"
+        },
+        "jsonBody": {
+          "role": "admin",
+          "name": "Admin User",
+          "email": "admin@example.com",
+          "authenticated": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/getUserRole"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Origin": "*"
+        },
+        "jsonBody": {
+          "role": "user",
+          "name": "somew user",
+          "email": "user@example.com",
+          "authenticated": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
         "url": "/locations/0"
       },
       "response": {

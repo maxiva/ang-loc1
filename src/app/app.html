@@ -1,9 +1,12 @@
 <h1>Hello, {{ title() }}</h1>
-<a [routerLink]="['/']">
-  <header class="brand-name">
+<header class="brand-name">
+  <a [routerLink]="['/']">
     <img class="brand-logo" src="/assets/logo.svg" alt="logo" aria-hidden="true" />
-  </header>
-</a>
+  </a>
+  <a [routerLink]="['/admin/manage-users']" class="admin-link">
+    <img src="/assets/user.svg" alt="Manage Users" />
+  </a>
+</header>
 <section class="content">
   <router-outlet />
 </section>

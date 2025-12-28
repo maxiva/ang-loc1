@@ -1,0 +1,13 @@
+<p>manage-users works!</p>
+
+<section class="listing-apply">
+  <h2 class="section-heading">Some user management</h2>
+  <form [formGroup]="applyForm">
+    <input id="first-name" type="text"  formControlName="firstName"/>
+    <input id="last-name" type="text" formControlName="lastName" />
+  </form>
+  <p>First name (live): {{ firstNameSignal() }}</p>
+  <p>Last name (live): {{ lastNameSignal() }}</p>
+  <p>Form dirty: {{ isDirty() }}</p>
+
+</section>

@@ -16,6 +16,7 @@ export class Details {
   route: ActivatedRoute = inject(ActivatedRoute);
   housingService = inject(HousingService);
   protected housingLocation: HousingLocationInfo | undefined;
+  private isSubmitted = false;
   protected applyForm: FormGroup = new FormGroup({
     firstName: new FormControl(''),
     lastName: new FormControl(''),
@@ -30,9 +31,14 @@ export class Details {
   }
 
   protected submitApplication() {
+    this.isSubmitted = true;
     this.housingService.submitApplication(
       this.applyForm.value.firstName ?? '',
       this.applyForm.value.lastName ?? '',
       this.applyForm.value.email ?? '');
+  }
+
+  hasUnsavedChanges() {
+    return this.applyForm.dirty && !this.isSubmitted;
   }
 }
