@@ -6,6 +6,14 @@
   <a [routerLink]="['/admin/manage-users']" class="admin-link">
     <img src="/assets/user.svg" alt="Manage Users"/>
   </a>
+  <div class="auth-controls">
+    @if (authService.isUserAuthenticated() | async) {
+      <button (click)="authService.logout()">Logout</button>
+      <span>{{ (authService.getUserInfo() | async)?.name }}</span>
+    } @else {
+      <button (click)="authService.login()">Login</button>
+    }
+  </div>
 </header>
 <div class="user-profile">
   <h1>User Dashboard</h1>

@@ -1,13 +1,24 @@
-import {Component, computed, signal} from '@angular/core';
+import {Component, computed, inject, OnInit, signal} from '@angular/core';
 import { RouterOutlet, RouterLink } from '@angular/router';
+import {OidcSecurityService} from 'angular-auth-oidc-client';
+import {AuthService} from './shared/auth-service';
+import {AsyncPipe} from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, AsyncPipe],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
+  private oidcSecurityService = inject(OidcSecurityService);
+  protected authService = inject(AuthService);
+
+  ngOnInit() {
+    this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated, userData, accessToken, idToken }) => {
+      console.log('app authenticated', isAuthenticated);
+    });
+  }
   protected readonly title = signal('ang-loc1');
   protected userStatus = signal<'online'| 'offline' | 'away'>('offline');
   notificationsEnabled = computed( () => this.userStatus() === 'online')
