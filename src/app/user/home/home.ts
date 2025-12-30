@@ -13,14 +13,12 @@ export class Home {
   housingLocationList: HousingLocationInfo[] = [];
   housingService: HousingService = inject(HousingService);
   filteredLocationList: HousingLocationInfo[] = [];
-  constructor(){
-    this.housingService.getAllHousingLocation().subscribe((housingLocationList: HousingLocationInfo[]) => {
-      this.housingLocationList = housingLocationList;
-      this.filteredLocationList = housingLocationList;
-    });
-  }
-
   protected filterResults(value: string) {
+      console.log('Getting all locations');
+      this.housingService.getAllHousingLocation().subscribe((housingLocationList: HousingLocationInfo[]) => {
+        this.housingLocationList = housingLocationList;
+        this.filteredLocationList = housingLocationList;
+      });
     if (!value) {
       this.filteredLocationList = this.housingLocationList;
     }
